@@ -22,14 +22,13 @@
  * @fileoverview Methods for graphically rendering a block as SVG.
  * @author fraser@google.com (Neil Fraser)
  */
-'use strict';
 
-goog.provide('Blockly.BlockSvg.render');
+import Blockly from './blockly_namespace.js';
+import './block_svg.js';
+import './scratch_blocks_utils.js';
+import './utils.js';
 
-goog.require('Blockly.BlockSvg');
-goog.require('Blockly.scratchBlocksUtils');
-goog.require('Blockly.utils');
-
+Blockly.BlockSvg.render = Blockly.BlockSvg.render || {};
 
 // UI constants for rendering blocks.
 /**
@@ -512,8 +511,7 @@ Blockly.BlockSvg.prototype.updateColour = function() {
     // Special case: if we contain a colour field, set to a special stroke colour.
     if (this.inputList[0] &&
         this.inputList[0].fieldRow[0] &&
-        (this.inputList[0].fieldRow[0] instanceof Blockly.FieldColour ||
-        this.inputList[0].fieldRow[0] instanceof Blockly.FieldColourSlider)) {
+        this.inputList[0].fieldRow[0] instanceof Blockly.FieldColourSlider) {
       strokeColour = Blockly.Colours.colourPickerStroke;
     }
   }

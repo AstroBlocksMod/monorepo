@@ -2,4 +2,6 @@
 # Updated by .github/workflows/upstream-sync.yml.
 repo=TurboWarp/scratch-paint
 branch=develop
-commit=91d109564917e4df31705611a657e773fb23abbb
+commit=75b5c5d45108d4b035ece069b8f46bffa25eac0d
+# Resolve each file below, then delete its line. CI fails while any remain.
+unresolved=packages/scratch-paint/package.json

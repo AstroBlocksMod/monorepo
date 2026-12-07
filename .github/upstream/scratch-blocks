@@ -2,4 +2,6 @@
 # Updated by .github/workflows/upstream-sync.yml.
 repo=TurboWarp/scratch-blocks
 branch=develop
-commit=7c58de666658df1bb447d010132aa3914c10f41e
+commit=6ea4e33f72cff4f25c69b014e59d091a8619a33e
+# Resolve each file below, then delete its line. CI fails while any remain.
+unresolved=packages/scratch-blocks/package.json

@@ -2,4 +2,6 @@
 # Updated by .github/workflows/upstream-sync.yml.
 repo=TurboWarp/scratch-gui
 branch=develop
-commit=a2946eeb9a9dca7857d7ab53d766b54288c7a2ff
+commit=4dfc88243d751c8cb9cd824f386b224ec8b944ee
+# Resolve each file below, then delete its line. CI fails while any remain.
+unresolved=packages/scratch-gui/package.json

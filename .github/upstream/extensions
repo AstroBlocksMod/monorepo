@@ -2,4 +2,4 @@
 # Updated by .github/workflows/upstream-sync.yml.
 repo=TurboWarp/extensions
 branch=master
-commit=2fa53ead20b2a2a1576a775cda56e032a8133e3d
+commit=14c7c749d5d0cd399decb6cf981b6712c0a000db

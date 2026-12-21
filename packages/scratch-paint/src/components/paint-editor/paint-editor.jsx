@@ -35,6 +35,7 @@ import StrokeWidthIndicatorComponent from '../../containers/stroke-width-indicat
 import TextMode from '../../containers/text-mode.jsx';
 
 import Formats, {isBitmap, isVector} from '../../lib/format';
+import canReadPixelsFromCanvas from '../../lib/tw-canvas-readback';
 import styles from './paint-editor.css';
 
 import bitmapIcon from './icons/bitmap.svg';
@@ -53,6 +54,16 @@ const messages = defineMessages({
         defaultMessage: 'Convert to Vector',
         description: 'Label for button that converts the paint editor to vector mode',
         id: 'paint.paintEditor.vector'
+    },
+    canvasReadbackBlocked: {
+        defaultMessage: 'Your browser is preventing this page from reading true pixel data. Editing costumes may result in corruption, and several tools will not work at all. Please adjust your browser settings for this site for the editor to work properly.',
+        description: 'Warning shown in the paint editor when the browser blocks or adds noise to canvas readback',
+        id: 'tw.paint.canvasReadbackBlocked'
+    },
+    canvasReadbackLearnMore: {
+        defaultMessage: 'Learn more',
+        description: 'Link in the canvas pixel alteration warning to a page explaining the issue',
+        id: 'tw.paint.canvasReadbackLearnMore'
     }
 });
 
@@ -62,7 +73,7 @@ const PaintEditorComponent = props => (
         dir={props.rtl ? 'rtl' : 'ltr'}
         data-paint-theme={props.theme}
     >
-        {props.canvas !== null ? ( // eslint-disable-line no-negated-condition
+        {props.canvas !== null ? (
             <div className={styles.editorContainerTop}>
                 {/* First row */}
                 <div className={styles.row}>
@@ -136,7 +147,7 @@ const PaintEditorComponent = props => (
 
         <div className={styles.topAlignRow}>
             {/* Modes */}
-            {props.canvas !== null && isVector(props.format) ? ( // eslint-disable-line no-negated-condition
+            {props.canvas !== null && isVector(props.format) ? (
                 <div className={styles.modeSelector}>
                     <SelectMode
                         onUpdateImage={props.onUpdateImage}
@@ -169,7 +180,7 @@ const PaintEditorComponent = props => (
                 </div>
             ) : null}
 
-            {props.canvas !== null && isBitmap(props.format) ? ( // eslint-disable-line no-negated-condition
+            {props.canvas !== null && isBitmap(props.format) ? (
                 <div className={styles.modeSelector}>
                     <BitBrushMode
                         onUpdateImage={props.onUpdateImage}
@@ -201,6 +212,23 @@ const PaintEditorComponent = props => (
             ) : null}
 
             <div className={styles.controlsContainer}>
+                {canReadPixelsFromCanvas() ? null : (
+                    <div
+                        className={styles.farblingWarning}
+                        role="alert"
+                    >
+                        {props.intl.formatMessage(messages.canvasReadbackBlocked)}
+                        {' '}
+                        <a
+                            className={styles.farblingWarningLink}
+                            href="https://docs.turbowarp.org/farbling"
+                            rel="noopener noreferrer"
+                            target="_blank"
+                        >
+                            {props.intl.formatMessage(messages.canvasReadbackLearnMore)}
+                        </a>
+                    </div>
+                )}
                 {/* Canvas */}
                 <ScrollableCanvas
                     canvas={props.canvas}

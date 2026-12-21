@@ -1,21 +1,48 @@
 const path = require('path');
+<<<<<<< HEAD:packages/scratch-paint/rspack.config.js
 const rspack = require('@rspack/core');
+=======
+const webpack = require('webpack');
 
-// PostCss
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+>>>>>>> 13fd3e2e8 (TurboWarp/scratch-paint@c608bc07b31526ed25102ae99b9da0246aeedee2):packages/scratch-paint/webpack.config.js
+
 const autoprefixer = require('autoprefixer');
 const postcssVars = require('postcss-simple-vars');
 const postcssImport = require('postcss-import');
 
+<<<<<<< HEAD:packages/scratch-paint/rspack.config.js
 // Mirrors the "browserslist" field in package.json, which is what
 // @babel/preset-env used to read.
 const targets = ['last 3 versions', 'Safari >= 8', 'iOS >= 8'];
 
 const base = {
+=======
+module.exports = {
+>>>>>>> 13fd3e2e8 (TurboWarp/scratch-paint@c608bc07b31526ed25102ae99b9da0246aeedee2):packages/scratch-paint/webpack.config.js
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
     devtool: 'cheap-module-source-map',
+    devServer: {
+        static: false,
+        host: '0.0.0.0',
+        allowedHosts: 'all',
+        port: process.env.PORT || 8078,
+        client: {
+            overlay: false
+        }
+    },
+    entry: {
+        playground: './src/playground/playground.jsx'
+    },
+    output: {
+        path: path.resolve(__dirname, 'playground'),
+        filename: '[name].js',
+        clean: true
+    },
     module: {
         rules: [{
             test: /\.jsx?$/,
+<<<<<<< HEAD:packages/scratch-paint/rspack.config.js
             include: path.resolve(__dirname, 'src'),
             loader: 'builtin:swc-loader',
             options: {
@@ -33,6 +60,10 @@ const base = {
                 },
                 env: {targets}
             }
+=======
+            loader: 'babel-loader',
+            include: path.resolve(__dirname, 'src')
+>>>>>>> 13fd3e2e8 (TurboWarp/scratch-paint@c608bc07b31526ed25102ae99b9da0246aeedee2):packages/scratch-paint/webpack.config.js
         },
         {
             test: /\.css$/,
@@ -45,26 +76,27 @@ const base = {
                 loader: 'css-loader',
                 options: {
                     modules: {
-                        localIdentName: '[name]_[local]_[hash:base64:5]'
+                        localIdentName: '[name]_[local]_[hash:base64:5]',
+                        namedExport: false,
+                        exportLocalsConvention: 'camelCase'
                     },
-                    importLoaders: 1,
-                    localsConvention: 'camelCase'
+                    importLoaders: 1
                 }
             }, {
                 loader: 'postcss-loader',
                 options: {
-                    ident: 'postcss',
-                    plugins: function () {
-                        return [
+                    postcssOptions: {
+                        plugins: [
                             postcssImport,
                             postcssVars,
-                            autoprefixer()
-                        ];
+                            autoprefixer
+                        ]
                     }
                 }
             }]
         },
         {
+<<<<<<< HEAD:packages/scratch-paint/rspack.config.js
             test: /\.png$/i,
             loader: 'url-loader'
         },
@@ -150,3 +182,19 @@ module.exports = [
         }
     })
 ];
+=======
+            test: /\.(png|svg|woff2)$/i,
+            type: 'asset/inline'
+        }]
+    },
+    plugins: [
+        new webpack.DefinePlugin({
+            'process.env.DEBUG': Boolean(process.env.DEBUG)
+        }),
+        new HtmlWebpackPlugin({
+            template: 'src/playground/index.ejs',
+            title: 'Scratch 3.0 Paint Editor Playground'
+        })
+    ]
+};
+>>>>>>> 13fd3e2e8 (TurboWarp/scratch-paint@c608bc07b31526ed25102ae99b9da0246aeedee2):packages/scratch-paint/webpack.config.js

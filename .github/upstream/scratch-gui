@@ -2,4 +2,11 @@
 # Updated by .github/workflows/upstream-sync.yml.
 repo=TurboWarp/scratch-gui
 branch=develop
-commit=a2946eeb9a9dca7857d7ab53d766b54288c7a2ff
+commit=1d25ab092bee6aed1cd0288610c451b7ca7d6dc3
+# Resolve each file below, then delete its line. CI fails while any remain.
+unresolved=.github/ISSUE_TEMPLATE.md
+unresolved=packages/scratch-gui/package.json
+unresolved=packages/scratch-gui/rspack.config.js
+unresolved=packages/scratch-gui/src/.eslintrc.js
+unresolved=packages/scratch-gui/src/lib/default-project/index.js
+unresolved=packages/scratch-gui/src/playground/render-interface.jsx

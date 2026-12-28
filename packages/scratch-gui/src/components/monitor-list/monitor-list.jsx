@@ -32,10 +32,10 @@ const MonitorList = props => (
                     params={monitorData.params}
                     spriteName={monitorData.spriteName}
                     targetId={monitorData.targetId}
-                    value={monitorData.value}
                     width={monitorData.width}
                     x={monitorData.x}
                     y={monitorData.y}
+                    stageSize={props.stageSize}
                     onDragEnd={props.onMonitorChange}
                 />
             ))}
@@ -52,7 +52,8 @@ MonitorList.propTypes = {
         width: PropTypes.number,
         height: PropTypes.number,
         widthDefault: PropTypes.number,
-        heightDefault: PropTypes.number
+        heightDefault: PropTypes.number,
+        scale: PropTypes.number
     }).isRequired
 };
 

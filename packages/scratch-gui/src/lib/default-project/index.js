@@ -1,10 +1,16 @@
 import projectData from './project-data';
 
+<<<<<<< HEAD
 /* eslint-disable import/no-unresolved */
 import overrideDefaultProject from '!arraybuffer-loader!./override-default-project.sb3';
 import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg';
 /* eslint-enable import/no-unresolved */
 import {rubbleAsset} from '../rubble-costume';
+=======
+import overrideDefaultProject from '!!arraybuffer-loader!./override-default-project.sb3';
+import backdrop from '!!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg';
+import costume1 from '!!raw-loader!./dango-cat.svg';
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3)
 import {TextEncoder} from '../tw-text-encoder';
 
 const defaultProject = translator => {

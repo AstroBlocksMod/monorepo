@@ -8,7 +8,6 @@ const autoprefixer = require('autoprefixer');
 const postcssVars = require('postcss-simple-vars');
 const postcssImport = require('postcss-import');
 
-const STATIC_PATH = process.env.STATIC_PATH || '/static';
 const {APP_NAME} = require('./src/lib/brand');
 
 const root = process.env.ROOT || '';
@@ -59,14 +58,27 @@ const base = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
     devtool: process.env.SOURCEMAP || (process.env.NODE_ENV === 'production' ? false : 'cheap-module-source-map'),
     devServer: {
+<<<<<<< HEAD:packages/scratch-gui/rspack.config.js
         static: {
             directory: path.resolve(__dirname, 'build')
         },
         host: '0.0.0.0',
         // webpack-dev-server 3's disableHostCheck
         allowedHosts: 'all',
+=======
+        static: false,
+        host: '0.0.0.0',
+        allowedHosts: 'all',
+        client: {
+            overlay: false
+        },
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3):packages/scratch-gui/webpack.config.js
         compress: true,
         port: process.env.PORT || 8601,
+        headers: {
+            // Enable SharedArrayBuffer
+            'Document-Isolation-Policy': 'isolate-and-credentialless'
+        },
         // allows ROUTING_STYLE=wildcard to work properly
         historyApiFallback: {
             rewrites: [
@@ -79,9 +91,12 @@ const base = {
         }
     },
     output: {
+<<<<<<< HEAD:packages/scratch-gui/rspack.config.js
         // NOTE: `library` is deliberately NOT set here. defaultsDeep gives `base`
         // precedence over the per-config objects below, so a `library.type` in base
         // would silently win over the dist build's UMD setting.
+=======
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3):packages/scratch-gui/webpack.config.js
         filename: (
             process.env.NODE_ENV === 'production' ? `js/${CACHE_EPOCH}/[name].[contenthash].js` : 'js/[name].js'
         ),
@@ -90,9 +105,19 @@ const base = {
         ),
         publicPath: root
     },
+    performance: {
+        hints: false
+    },
+    ignoreWarnings: [
+        {
+            module: /react-virtualized/,
+            message: /bpfrpt_proptype_WindowScroller/
+        }
+    ],
     resolve: {
         symlinks: false,
         alias: {
+<<<<<<< HEAD:packages/scratch-gui/rspack.config.js
             'text-encoding$': path.resolve(__dirname, 'src/lib/tw-text-encoder'),
             'scratch-render-fonts$': path.resolve(__dirname, 'src/lib/tw-scratch-render-fonts'),
             // pnpm's public hoist puts an arbitrary core-js major at the workspace
@@ -100,7 +125,15 @@ const base = {
             // resolve their `core-js/library/...` requests there rather than against
             // their own dependency. Pin it to the v2 copy this package declares.
             'core-js': path.resolve(__dirname, 'node_modules/core-js')
+=======
+            'text-encoding$': path.resolve(__dirname, 'src/lib/tw-text-encoder')
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3):packages/scratch-gui/webpack.config.js
         }
+    },
+    snapshot: {
+        unmanagedPaths: [
+            /[\\/]node_modules[\\/](@turbowarp[\\/])?scratch-/
+        ]
     },
     module: {
         rules: [{
@@ -108,11 +141,13 @@ const base = {
             include: [
                 path.resolve(__dirname, 'src'),
                 /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
+                /node_modules[\\/](htmlparser2|domhandler|domutils|dom-serializer|entities)[\\/]/,
                 /node_modules[\\/]pify/,
                 /node_modules[\\/]@vernier[\\/]godirect/
             ],
             loader: 'builtin:swc-loader',
             options: {
+<<<<<<< HEAD:packages/scratch-gui/rspack.config.js
                 jsc: {
                     parser: {
                         syntax: 'ecmascript',
@@ -141,6 +176,33 @@ const base = {
                 limit: 2048,
                 outputPath: 'static/assets/',
                 esModule: false
+=======
+                // Explicitly disable babelrc so we don't catch various config
+                // in much lower dependencies.
+                babelrc: false,
+                overrides: [{
+                    test: [
+                        path.resolve(__dirname, 'src'),
+                        /node_modules[\\/]scratch-paint[\\/]src/
+                    ],
+                    plugins: [
+                        ['formatjs', {
+                            onMsgExtracted: (filename, messages) => {
+                                if (messages.length === 0) return;
+                                const outputPath = path.join(
+                                    __dirname, 'translations/messages', path.relative(__dirname, filename)
+                                ).replace(/\.jsx?$/, '.json');
+                                fs.mkdirSync(path.dirname(outputPath), {recursive: true});
+                                fs.writeFileSync(outputPath, JSON.stringify(messages, null, 2));
+                            }
+                        }]
+                    ]
+                }],
+                presets: [
+                    '@babel/preset-env',
+                    ['@babel/preset-react', {runtime: 'classic'}]
+                ]
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3):packages/scratch-gui/webpack.config.js
             }
         },
         {
@@ -153,21 +215,23 @@ const base = {
             }, {
                 loader: 'css-loader',
                 options: {
-                    modules: true,
+                    modules: {
+                        localIdentName: '[name]_[local]_[hash:base64:5]',
+                        namedExport: false,
+                        exportLocalsConvention: 'camelCase'
+                    },
                     importLoaders: 1,
-                    localIdentName: '[name]_[local]_[hash:base64:5]',
-                    camelCase: true
+                    sourceMap: false
                 }
             }, {
                 loader: 'postcss-loader',
                 options: {
-                    ident: 'postcss',
-                    plugins: function () {
-                        return [
+                    postcssOptions: {
+                        plugins: [
                             postcssImport,
                             postcssVars,
                             autoprefixer
-                        ];
+                        ]
                     }
                 }
             }]
@@ -220,6 +284,7 @@ module.exports = [
             'credits': './src/playground/credits/credits.jsx'
         },
         output: {
+<<<<<<< HEAD:packages/scratch-gui/rspack.config.js
             // The app build never set libraryTarget, so `var` is what webpack 4 emitted.
             library: {
                 name: 'GUI',
@@ -227,7 +292,38 @@ module.exports = [
             },
             path: path.resolve(__dirname, 'build')
         },
+=======
+            path: path.resolve(__dirname, 'build'),
+            clean: true
+        },
+        module: {
+            rules: base.module.rules.concat([
+                {
+                    resourceQuery: /raw/,
+                    type: 'asset/source'
+                },
+                {
+                    test: /\.(svg|png|wav|mp3|gif|jpg|woff2|hex)$/,
+                    type: 'asset',
+                    parser: {
+                        dataUrlCondition: {
+                            maxSize: 2048
+                        }
+                    },
+                    generator: {
+                        filename: 'static/assets/[contenthash][ext]'
+                    }
+                }
+            ])
+        },
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3):packages/scratch-gui/webpack.config.js
         optimization: {
+            minimizeOptions: {
+                javascript: {
+                    ecma: 2017,
+                    compress: {passes: 2}
+                }
+            },
             splitChunks: {
                 chunks: 'all',
                 minChunks: 2,
@@ -236,8 +332,12 @@ module.exports = [
             }
         },
         plugins: base.plugins.concat([
+<<<<<<< HEAD:packages/scratch-gui/rspack.config.js
             new rspack.DefinePlugin({
                 'process.env.NODE_ENV': `"${process.env.NODE_ENV}"`,
+=======
+            new webpack.DefinePlugin({
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3):packages/scratch-gui/webpack.config.js
                 'process.env.DEBUG': Boolean(process.env.DEBUG),
                 'process.env.ENABLE_SERVICE_WORKER': JSON.stringify(process.env.ENABLE_SERVICE_WORKER || ''),
                 'process.env.ROOT': JSON.stringify(root),
@@ -300,6 +400,7 @@ module.exports = [
             })
         ])
     })
+<<<<<<< HEAD:packages/scratch-gui/rspack.config.js
 ].concat(
     process.env.NODE_ENV === 'production' || process.env.BUILD_MODE === 'dist' ? (
         // export as library
@@ -356,3 +457,6 @@ module.exports = [
             ])
         })) : []
 );
+=======
+];
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3):packages/scratch-gui/webpack.config.js

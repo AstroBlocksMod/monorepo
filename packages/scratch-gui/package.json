@@ -9,8 +9,9 @@
     "type": "git",
     "url": "https://github.com/LLK/scratch-gui.git"
   },
-  "main": "./dist/scratch-gui.js",
+  "main": "./src/index.js",
   "scripts": {
+<<<<<<< HEAD
     "build": "npm run clean && rspack build",
     "clean": "rimraf ./build && mkdirp build && rimraf ./dist && mkdirp dist",
     "deploy": "touch build/.nojekyll && gh-pages -t -d build -m \"[skip ci] Build for $(git log --pretty=format:%H -n1)\"",
@@ -30,51 +31,69 @@
     "commitizen": {
       "path": "cz-conventional-changelog"
     }
+=======
+    "webpack": "webpack --bail",
+    "start": "webpack-dev-server",
+    "test": "npm run test:lint && npm run test:unit",
+    "test:lint": "eslint",
+    "test:unit": "node --import ./test/register-hooks.mjs --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/**/*.test.mjs\"",
+    "watch": "webpack --watch"
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3)
   },
   "dependencies": {
     "@microbit/microbit-universal-hex": "0.2.2",
-    "@turbowarp/jszip": "^3.11.1",
+    "@turbowarp/firmware": "^1.0.0",
+    "@turbowarp/jszip": "^4.0.0",
     "@turbowarp/nanolog": "^1.0.1",
     "@turbowarp/scratch-l10n": "^3.1001.0-202401241456-994097a5",
+<<<<<<< HEAD
     "@turbowarp/scratch-storage": "workspace:*",
     "@turbowarp/scratch-svg-renderer": "^1.1.0",
+=======
+    "@turbowarp/scratch-render-fonts": "^1.0.0",
+    "@turbowarp/scratch-storage": "^3.0.0",
+    "@turbowarp/scratch-svg-renderer": "^2.0.0",
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3)
     "@turbowarp/startaudiocontext": "^1.0.0",
     "arraybuffer-loader": "^1.0.6",
-    "autoprefixer": "^9.0.1",
+    "autoprefixer": "^10.7.1",
     "balance-text": "3.3.1",
     "base64-loader": "1.0.0",
     "bowser": "1.9.4",
     "classnames": "2.2.6",
     "computed-style-to-inline-style": "3.0.0",
     "cookie": "0.5.0",
+<<<<<<< HEAD
     "core-js": "2.5.7",
     "css-loader": "^1.0.0",
+=======
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.5",
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3)
     "dapjs": "2.3.0",
     "es6-object-assign": "1.1.0",
     "get-float-time-domain-data": "0.1.0",
     "get-user-media-promise": "1.1.4",
     "intl": "1.2.5",
     "intl-messageformat": "^2.2.0",
-    "js-base64": "2.4.9",
     "keymirror": "0.1.1",
     "lodash.bindall": "4.4.0",
     "lodash.debounce": "4.0.8",
     "lodash.defaultsdeep": "4.6.1",
     "lodash.omit": "4.5.0",
-    "lodash.throttle": "4.0.1",
     "omggif": "1.0.9",
     "papaparse": "5.3.0",
-    "postcss-import": "^12.0.0",
-    "postcss-loader": "^3.0.0",
-    "postcss-simple-vars": "^5.0.1",
+    "postcss": "^8.5.35",
+    "postcss-import": "^17.0.1",
+    "postcss-loader": "^8.2.2",
+    "postcss-simple-vars": "^7.0.1",
     "prop-types": "^15.5.10",
     "query-string": "^5.1.1",
     "raw-loader": "^0.5.1",
     "react": "^16.0.0",
     "react-contextmenu": "2.9.4",
     "react-dom": "^16.0.0",
-    "react-draggable": "3.0.5",
-    "react-ga": "2.5.3",
+    "react-draggable": "^3.3.2",
     "react-intl": "2.9.0",
     "react-modal": "3.9.1",
     "react-popover": "0.5.10",
@@ -84,15 +103,23 @@
     "react-style-proptype": "3.2.2",
     "react-tabs": "2.3.0",
     "react-tooltip": "3.8.0",
-    "react-virtualized": "9.20.1",
+    "react-virtualized": "9.22.6",
     "redux": "3.7.2",
     "redux-throttle": "0.1.1",
     "scratch-audio": "github:TurboWarp/scratch-audio#develop",
+<<<<<<< HEAD
     "scratch-blocks": "workspace:*",
     "scratch-paint": "workspace:*",
     "scratch-render": "workspace:*",
     "scratch-vm": "workspace:*",
     "style-loader": "^0.23.0",
+=======
+    "scratch-blocks": "github:TurboWarp/scratch-blocks#develop",
+    "scratch-paint": "github:TurboWarp/scratch-paint#develop",
+    "scratch-render": "github:TurboWarp/scratch-render#develop",
+    "scratch-vm": "github:TurboWarp/scratch-vm#develop",
+    "style-loader": "^4.0.0",
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3)
     "text-encoding": "0.7.0",
     "to-style": "1.3.3",
     "wav-encoder": "1.3.0",
@@ -103,6 +130,7 @@
     "react-dom": "^16.0.0"
   },
   "devDependencies": {
+<<<<<<< HEAD
     "@babel/cli": "^7.26.4",
     "@babel/core": "^7.26.9",
     "@babel/plugin-proposal-object-rest-spread": "7.14.7",
@@ -150,10 +178,29 @@
       "\\.(css|less)$": "<rootDir>/test/__mocks__/styleMock.js",
       "editor-msgs(\\.js)?$": "<rootDir>/test/__mocks__/editor-msgs-mock.js"
     }
+=======
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
+    "@eslint/compat": "2.1.1",
+    "@eslint/js": "10.0.1",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-formatjs": "^13.0.11",
+    "eslint": "10.17.0",
+    "eslint-plugin-react": "7.37.5",
+    "file-loader": "6.2.0",
+    "globals": "17.15.0",
+    "html-webpack-plugin": "^5.6.8",
+    "rimraf": "2.7.1",
+    "url-loader": "4.1.1",
+    "webpack": "5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1"
+>>>>>>> b92376a746 (TurboWarp/scratch-gui@1d25ab092bee6aed1cd0288610c451b7ca7d6dc3)
   },
   "overrides": {
-    "webpack@4.47.0": {
-      "terser-webpack-plugin": "^4.2.3"
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
     }
   }
 }

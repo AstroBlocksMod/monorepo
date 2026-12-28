@@ -12,6 +12,13 @@ module.exports = {
     ID_NONE: -1,
 
     /**
+     * Sprite Fencing - The number of pixels a sprite is required to leave remaining
+     * onscreen around the edge of the staging area.
+     * @const {number}
+     */
+    FENCE_WIDTH: 15,
+
+    /**
      * @enum {string}
      */
     Events: {
@@ -32,6 +39,13 @@ module.exports = {
          * @type {object}
          * @property {Array<int>} newSize - the new size of the renderer
          */
-        NativeSizeChanged: 'NativeSizeChanged'
+        NativeSizeChanged: 'NativeSizeChanged',
+
+        /**
+         * Event emitted when the WebGL context is lost.
+         *
+         * @event RenderWebGL#event:ContextLost
+         */
+        ContextLost: 'ContextLost'
     }
 };

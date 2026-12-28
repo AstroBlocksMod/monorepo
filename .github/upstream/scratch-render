@@ -2,4 +2,9 @@
 # Updated by .github/workflows/upstream-sync.yml.
 repo=TurboWarp/scratch-render
 branch=develop
-commit=a67f7c9c07d459582c227d4fd3fae8f59d8fc9ce
+commit=a5d80596c09723531f2182ab50876fa490b1e581
+# Resolve each file below, then delete its line. CI fails while any remain.
+unresolved=.github/ISSUE_TEMPLATE.md
+unresolved=packages/scratch-render/package.json
+unresolved=packages/scratch-render/test/integration/cpu-render.html
+unresolved=packages/scratch-render/test/integration/index.html

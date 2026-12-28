@@ -257,8 +257,8 @@ importers:
         specifier: ^4.0.0
         version: 4.0.0
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
 
   packages/scratch-blocks:
     dependencies:
@@ -340,7 +340,7 @@ importers:
         version: link:../scratch-storage
       '@turbowarp/scratch-svg-renderer':
         specifier: ^1.1.0
-        version: 1.1.0(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)
+        version: 1.1.0(@turbowarp/scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/f90073a612061f6e3b4edb8f971db6a3582f606c)
       '@turbowarp/startaudiocontext':
         specifier: ^1.0.0
         version: 1.0.0
@@ -810,7 +810,7 @@ importers:
         version: 0.2.0
       '@turbowarp/scratch-svg-renderer':
         specifier: ^1.0.0-202312242305-12c360b
-        version: 1.1.0(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)
+        version: 1.1.0(@turbowarp/scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/f90073a612061f6e3b4edb8f971db6a3582f606c)
       grapheme-breaker:
         specifier: 0.3.2
         version: 0.3.2
@@ -2585,6 +2585,10 @@ packages:
   '@turbowarp/scratch-l10n@3.1001.202405101234':
     resolution: {integrity: sha512-a0JTugOunBFQqAKtjdkViUSmLxuDWwtdNi+1gbqnbDQyGfHOBdOe1xVkmQekw/CzR2HgsBAlL8aS4rsuVXzR3Q==}
     hasBin: true
+
+  '@turbowarp/scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/f90073a612061f6e3b4edb8f971db6a3582f606c':
+    resolution: {gitHosted: true, integrity: sha512-oh2uznAPqWGGJoGqGX0h2qORPMgAfbUgu8IgO3TawHpBzSjq2WZUSE8lUQiqiCH3P6WDvE4mdOvy5FR5/poFMQ==, tarball: https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/f90073a612061f6e3b4edb8f971db6a3582f606c}
+    version: 1.0.0
 
   '@turbowarp/scratch-svg-renderer@1.1.0':
     resolution: {integrity: sha512-UPSUNKfR9f73ZNgjYdxsz5yheZYO/EiKE3Wji31thRVDGzOJOROQXcFicl/1oDWkMII4FvSLylGAw6/MPpoXqg==}
@@ -9618,6 +9622,11 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   ua-parser-js@0.7.41:
     resolution: {integrity: sha512-O3oYyCMPYgNNHuO7Jjk3uacJWZF8loBgwrfd/5LE/HyZ3lUIOdniQ7DNXJcIgZbwioZxk0fLfI4EVnetdiX5jg==}
     hasBin: true
@@ -13460,6 +13469,17 @@ snapshots:
       transifex: 1.6.6
     transitivePeerDependencies:
       - supports-color
+
+  '@turbowarp/scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/f90073a612061f6e3b4edb8f971db6a3582f606c': {}
+
+  '@turbowarp/scratch-svg-renderer@1.1.0(@turbowarp/scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/f90073a612061f6e3b4edb8f971db6a3582f606c)':
+    dependencies:
+      '@turbowarp/nanolog': 0.2.0
+      base64-js: 1.2.1
+      base64-loader: 1.0.0
+      dompurify: 3.4.14
+      scratch-render-fonts: '@turbowarp/scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/f90073a612061f6e3b4edb8f971db6a3582f606c'
+      transformation-matrix: 1.15.0
 
   '@turbowarp/scratch-svg-renderer@1.1.0(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)':
     dependencies:
@@ -23058,6 +23078,8 @@ snapshots:
   typescript@3.9.10: {}
 
   typescript@5.9.3: {}
+
+  typescript@6.0.3: {}
 
   ua-parser-js@0.7.41: {}
 

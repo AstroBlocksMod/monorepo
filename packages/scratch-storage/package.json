@@ -1,6 +1,6 @@
 {
   "name": "@turbowarp/scratch-storage",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Load and store project and asset files for Scratch 3.0",
   "license": "BSD-3-Clause",
   "homepage": "https://github.com/TurboWarp/scratch-storage#readme",
@@ -8,9 +8,12 @@
     "type": "git",
     "url": "https://github.com/TurboWarp/scratch-storage.git"
   },
-  "main": "./dist/node/scratch-storage.js",
-  "browser": "./dist/web/scratch-storage.js",
+  "main": "./src/index.js",
+  "files": [
+    "src/"
+  ],
   "scripts": {
+<<<<<<< HEAD
     "prepublishOnly": "npm run build",
     "build": "rspack build",
     "coverage": "tap ./test/{unit,integration}/*.js --coverage --coverage-report=lcov",
@@ -53,5 +56,20 @@
     "webpack@4.47.0": {
       "terser-webpack-plugin": "^4.2.3"
     }
+=======
+    "test": "npm run test:lint && npm run test:unit && npm run test:integration",
+    "test:lint": "eslint .",
+    "test:integration": "node --test \"test/integration/*.test.js\"",
+    "test:unit": "node --test \"test/unit/*.test.js\""
+  },
+  "dependencies": {
+    "@turbowarp/nanolog": "^1.0.1",
+    "worker-loader": "^3.0.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0"
+>>>>>>> cbdbf1dc4 (TurboWarp/scratch-storage@ce82eda826a966fddebfc2497a5f0a947b1668d0)
   }
 }

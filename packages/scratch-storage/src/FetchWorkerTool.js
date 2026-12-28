@@ -33,8 +33,12 @@ class PrivateFetchWorkerTool {
 
         try {
             if (this.isGetSupported) {
+<<<<<<< HEAD
                 // eslint-disable-next-line global-require
                 const workerSource = require('./inline-worker-loader!./FetchWorkerTool.worker');
+=======
+                const FetchWorker = require('worker-loader?{"inline":"fallback","esModule":false}!./FetchWorkerTool.worker');
+>>>>>>> cbdbf1dc4 (TurboWarp/scratch-storage@ce82eda826a966fddebfc2497a5f0a947b1668d0)
 
                 // Built as an inline Blob rather than a separate file so that the
                 // worker still starts when scratch-storage is served cross-origin.
@@ -114,7 +118,6 @@ class PrivateFetchWorkerTool {
                 reject
             };
         })
-            /* eslint no-confusing-arrow: ["error", {"allowParens": true}] */
             .then(body => (body ? new Uint8Array(body) : null));
     }
 

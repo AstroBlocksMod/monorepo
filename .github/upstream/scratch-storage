@@ -2,4 +2,8 @@
 # Updated by .github/workflows/upstream-sync.yml.
 repo=TurboWarp/scratch-storage
 branch=develop
-commit=23eb08c25a68505bb8896913d2d94076707b712a
+commit=ce82eda826a966fddebfc2497a5f0a947b1668d0
+# Resolve each file below, then delete its line. CI fails while any remain.
+unresolved=.github/ISSUE_TEMPLATE.md
+unresolved=packages/scratch-storage/package.json
+unresolved=packages/scratch-storage/src/FetchWorkerTool.js

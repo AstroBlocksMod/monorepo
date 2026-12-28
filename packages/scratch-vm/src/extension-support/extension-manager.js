@@ -218,8 +218,6 @@ class ExtensionManager {
             throw new Error(`Invalid extension URL: ${extensionURL}`);
         }
 
-        this.runtime.setExternalCommunicationMethod('customExtensions', true);
-
         this.loadingAsyncExtensions++;
 
         const sandboxMode = await this.securityManager.getSandboxMode(extensionURL);
@@ -230,20 +228,22 @@ class ExtensionManager {
             const extensionObjects = await load(rewritten, this.vm)
                 .catch(error => this._failedLoadingExtensionScript(error));
             const fakeWorkerId = this.nextExtensionWorker++;
-            this.workerURLs[fakeWorkerId] = extensionURL;
 
             for (const extensionObject of extensionObjects) {
                 const extensionInfo = extensionObject.getInfo();
+                this._checkExternalCommunication(extensionInfo);
                 const serviceName = `unsandboxed.${fakeWorkerId}.${extensionInfo.id}`;
                 dispatch.setServiceSync(serviceName, extensionObject);
                 dispatch.callSync('extensions', 'registerExtensionServiceSync', serviceName);
                 this._loadedExtensions.set(extensionInfo.id, serviceName);
             }
 
+            this.workerURLs[fakeWorkerId] = extensionURL;
             this._finishedLoadingExtensionScript();
             return;
         }
 
+<<<<<<< HEAD
         /* eslint-disable max-len */
         let createExtensionWorker;
         if (sandboxMode === 'worker') {
@@ -256,14 +256,28 @@ class ExtensionManager {
             const IframeExtensionWorker = (await import(/* webpackChunkName: "iframe-extension-worker" */ './tw-iframe-extension-worker')).default;
             createExtensionWorker = () => new IframeExtensionWorker();
         } else {
+=======
+        if (sandboxMode !== 'iframe') {
+>>>>>>> a62be9e672 (TurboWarp/scratch-vm@50dadddcb9e7ec6cba17ca3a9e1b94f374f522fc)
             throw new Error(`Invalid sandbox mode: ${sandboxMode}`);
         }
-        /* eslint-enable max-len */
+        const ExtensionWorker = (await import(/* webpackChunkName: "iframe-extension-worker" */ './tw-iframe-extension-worker')).default;
 
         return new Promise((resolve, reject) => {
             this.pendingExtensions.push({extensionURL: rewritten, resolve, reject});
             dispatch.addWorker(createExtensionWorker());
         }).catch(error => this._failedLoadingExtensionScript(error));
+    }
+
+    /**
+     * @param {ExtensionInfo} extensionInfo - the custom extension's metadata from getInfo()
+     * @private
+     */
+    _checkExternalCommunication (extensionInfo) {
+        // Unless the extension declares that it doesn't allow external communication, we assume it does.
+        if (!extensionInfo || extensionInfo.externalCommunication !== false) {
+            this.runtime.setExternalCommunicationMethod('customExtensions', true);
+        }
     }
 
     /**
@@ -329,6 +343,10 @@ class ExtensionManager {
      */
     registerExtensionService (serviceName) {
         dispatch.call(serviceName, 'getInfo').then(info => {
+            // Sandboxed extensions are not a meaningful security boundary in practice so it is fine to just accept
+            // their self-declared external communication capability.
+            this._checkExternalCommunication(info);
+
             this._loadedExtensions.set(info.id, serviceName);
             this._registerExtensionInfo(serviceName, info);
             this._finishedLoadingExtensionScript();
@@ -362,6 +380,7 @@ class ExtensionManager {
         const workerInfo = this.pendingWorkers[id];
         delete this.pendingWorkers[id];
         if (e) {
+            delete this.workerURLs[id];
             workerInfo.reject(e);
         } else {
             workerInfo.resolve();

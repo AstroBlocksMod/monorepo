@@ -2,4 +2,9 @@
 # Updated by .github/workflows/upstream-sync.yml.
 repo=TurboWarp/scratch-vm
 branch=develop
-commit=c4823421cb7c17d8d8a89878851ce1668c26a21f
+commit=50dadddcb9e7ec6cba17ca3a9e1b94f374f522fc
+# Resolve each file below, then delete its line. CI fails while any remain.
+unresolved=.github/ISSUE_TEMPLATE.md
+unresolved=packages/scratch-vm/package.json
+unresolved=packages/scratch-vm/src/extension-support/extension-manager.js
+unresolved=packages/scratch-vm/src/extension-support/tw-load-script-as-plain-text.js

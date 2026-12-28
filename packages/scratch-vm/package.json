@@ -10,8 +10,11 @@
     "url": "https://github.com/scratchfoundation/scratch-vm.git"
   },
   "main": "./src/index.js",
-  "browser": "./src/index.js",
+  "files": [
+    "src/"
+  ],
   "scripts": {
+<<<<<<< HEAD
     "build": "rspack build",
     "coverage": "tap ./test/{unit,integration}/*.js --coverage --coverage-report=lcov",
     "docs": "jsdoc -c .jsdoc.json",
@@ -33,32 +36,50 @@
     "functions": 70,
     "lines": 70,
     "statements": 70
+=======
+    "webpack": "webpack --progress",
+    "docs": "jsdoc -c .jsdoc.json",
+    "lint": "eslint",
+    "start": "webpack serve",
+    "test": "npm run lint && npm run test:node",
+    "test:node": "node --test --test-force-exit --test-timeout=30000 test/unit/*.js test/integration/*.js",
+    "test:unit": "node --test --test-force-exit --test-timeout=30000 test/unit/*.js",
+    "test:integration": "node --test --test-force-exit --test-timeout=30000 test/integration/*.js",
+    "watch": "webpack --watch"
+>>>>>>> a62be9e672 (TurboWarp/scratch-vm@50dadddcb9e7ec6cba17ca3a9e1b94f374f522fc)
   },
   "dependencies": {
     "@turbowarp/json": "^0.1.2",
-    "@turbowarp/jszip": "^3.11.0",
-    "@turbowarp/nanolog": "^0.2.0",
+    "@turbowarp/jszip": "^4.0.0",
+    "@turbowarp/nanolog": "^1.0.1",
     "@vernier/godirect": "1.5.0",
-    "arraybuffer-loader": "^1.0.6",
-    "atob": "2.1.2",
-    "btoa": "1.2.1",
     "canvas-toBlob": "1.0.0",
     "decode-html": "2.0.0",
     "diff-match-patch": "1.0.4",
+    "events": "^3.3.0",
     "format-message": "6.2.1",
+<<<<<<< HEAD
     "htmlparser2": "3.10.0",
     "jsdom": "^24.1.0",
+=======
+    "htmlparser2": "^12.0.0",
+>>>>>>> a62be9e672 (TurboWarp/scratch-vm@50dadddcb9e7ec6cba17ca3a9e1b94f374f522fc)
     "scratch-parser": "github:TurboWarp/scratch-parser#master",
     "scratch-sb1-converter": "0.2.7",
     "scratch-translate-extension-languages": "^1.0.7",
     "text-encoding": "0.7.0",
+<<<<<<< HEAD
     "uuid": "8.3.2",
     "yargs": "^18.0.0"
+=======
+    "uuid": "8.3.2"
+>>>>>>> a62be9e672 (TurboWarp/scratch-vm@50dadddcb9e7ec6cba17ca3a9e1b94f374f522fc)
   },
   "peerDependencies": {
-    "@turbowarp/scratch-svg-renderer": "^1.1.0"
+    "@turbowarp/scratch-svg-renderer": "^2.0.0"
   },
   "devDependencies": {
+<<<<<<< HEAD
     "@babel/core": "7.13.10",
     "@babel/preset-env": "7.14.8",
     "@rspack/cli": "^2.1.10",
@@ -73,11 +94,21 @@
     "expose-loader": "^5.0.1",
     "format-message-cli": "6.2.0",
     "in-publish": "2.0.1",
+=======
+    "@eslint/js": "10.0.1",
+    "@turbowarp/scratch-render-fonts": "^1.0.0",
+    "@turbowarp/scratch-storage": "github:TurboWarp/scratch-storage#develop",
+    "adm-zip": "0.4.11",
+    "callsite": "1.0.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "docdash": "2.0.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+>>>>>>> a62be9e672 (TurboWarp/scratch-vm@50dadddcb9e7ec6cba17ca3a9e1b94f374f522fc)
     "js-md5": "0.7.3",
-    "jsdoc": "3.6.6",
-    "json": "^9.0.4",
-    "lodash.defaultsdeep": "4.6.1",
+    "jsdoc": "4.0.5",
     "pngjs": "3.3.3",
+<<<<<<< HEAD
     "scratch-audio": "0.1.0-prerelease.20231221012053",
     "scratch-blocks": "workspace:*",
     "scratch-l10n": "3.16.20231222031921",
@@ -87,6 +118,14 @@
     "stats.js": "0.17.0",
     "tap": "16.2.0",
     "tiny-worker": "2.3.0"
+=======
+    "scratch-audio": "github:TurboWarp/scratch-audio#develop",
+    "scratch-render": "github:TurboWarp/scratch-render#develop",
+    "tiny-worker": "2.3.0",
+    "webpack": "^5.114.1",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1"
+>>>>>>> a62be9e672 (TurboWarp/scratch-vm@50dadddcb9e7ec6cba17ca3a9e1b94f374f522fc)
   },
   "private": true,
   "bin": {

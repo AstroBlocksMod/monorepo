@@ -4,6 +4,7 @@
 // string, so the iframe sandbox can inject it directly. Rspack does not ship
 // webpack's SingleEntryPlugin, but EntryPlugin plus a child compiler is equivalent.
 
+<<<<<<< HEAD
 const {EntryPlugin} = require('@rspack/core');
 
 const NAME = 'extension worker';
@@ -42,5 +43,23 @@ module.exports.pitch = function (request) {
         }
 
         return callback(null, `module.exports = ${JSON.stringify(source)};`);
+=======
+module.exports.pitch = function (request) {
+    this.cacheable(false);
+    const callback = this.async();
+    const {EntryPlugin} = this._compiler.webpack;
+    const compiler = this._compilation.createChildCompiler('extension worker', {
+        filename: 'tw-extension-worker.js'
+    });
+    new EntryPlugin(this.context, `!!${request}`, 'extension worker').apply(compiler);
+    compiler.runAsChild((err, entries, compilation) => {
+        if (err) return callback(err);
+        const file = Array.from(entries[0].files).find(name => name.endsWith('.js'));
+        const source = `module.exports = ${JSON.stringify(compilation.assets[file].source())};`;
+        for (const name of Object.keys(compilation.assets)) {
+            this._compilation.deleteAsset(name);
+        }
+        return callback(null, source);
+>>>>>>> a62be9e672 (TurboWarp/scratch-vm@50dadddcb9e7ec6cba17ca3a9e1b94f374f522fc)
     });
 };
